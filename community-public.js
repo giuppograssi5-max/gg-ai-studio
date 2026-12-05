@@ -244,13 +244,91 @@ async function load() {
     );
   }
 }
+/* Persistent member chat: move the existing authenticated UI, not its data. */
+function mountPersistentChat() {
+  const section = document.querySelector("#community");
+  if (!section || section.querySelector("#gg-community-chat-panel")) return;
+  const panel = document.createElement("aside");
+  panel.id = "gg-community-chat-panel";
+  panel.setAttribute("aria-label", "Community chat");
+  const heading = document.createElement("div");
+  heading.className = "gg-chat-panel-head";
+  heading.innerHTML = '<div><small>GG / COMMUNITY</small><h2>GG Chat</h2><p></p></div><span aria-hidden="true">🔒</span>';
+  heading.querySelector("p").textContent = t("Stanze dei membri e messaggi privati", "Members’ rooms and private messages");
+  const content = document.createElement("div");
+  content.className = "gg-chat-panel-content";
+  const gate = section.querySelector("#community-gate");
+  const room = section.querySelector("#community-room");
+  const error = section.querySelector("#community-error");
+  if (!gate || !room || !error) return;
+  content.append(gate, room, error);
+  const jump = document.createElement("div");
+  jump.className = "gg-chat-jump";
+  const jumpButton = document.createElement("button");
+  jumpButton.type = "button";
+  jumpButton.textContent = "💬 GG Chat";
+  jumpButton.onclick = () => panel.scrollIntoView({ block: "start" });
+  jump.append(jumpButton);
+  panel.append(heading, content);
+  section.insertBefore(jump, root);
+  section.insertBefore(panel, root.nextSibling);
+  section.classList.add("gg-persistent-community");
+  const style = document.createElement("style");
+  style.textContent = `
+#community.gg-persistent-community:not(.hidden) {
+  display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);
+  gap:20px;align-items:start;max-width:1450px;width:100%;box-sizing:border-box;
+  padding:clamp(12px,2vw,26px);
+}
+#community.gg-persistent-community.hidden{display:none!important}
+#community.gg-persistent-community > .community-heading{display:none}
+#community.gg-persistent-community > .cp{grid-column:1;grid-row:1;min-width:0;margin:0;padding:18px}
+#community.gg-persistent-community .cp-columns{grid-template-columns:minmax(0,1fr);gap:18px}
+#community.gg-persistent-community .cp-private{display:none}
+#gg-community-chat-panel{grid-column:2;grid-row:1;position:sticky;top:12px;min-width:0;
+  background:#fff;color:#131d35;--ink:#131d35;--surface:#fff;--paper:#fff;--muted:#526282;--border:#d6deee;--accent-soft:#edf1ff;
+  border:1px solid #d6deee;border-radius:20px;box-shadow:0 6px 24px rgba(27,43,86,.07);
+  overflow:auto;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overscroll-behavior:contain}
+#gg-community-chat-panel .gg-chat-panel-head{position:sticky;top:0;z-index:2;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:18px;background:#fff;border-bottom:1px solid #e2e8f4}
+#gg-community-chat-panel .gg-chat-panel-head small{font-size:10px;font-weight:700;letter-spacing:.13em;color:#526282}
+#gg-community-chat-panel .gg-chat-panel-head h2{margin:5px 0;color:#131d35;font-size:23px;line-height:1.2}
+#gg-community-chat-panel .gg-chat-panel-head p{margin:4px 0 0;color:#526282;font-size:13px}
+#gg-community-chat-panel .gg-chat-panel-content{padding:14px;min-width:0}
+#gg-community-chat-panel .community-gate,#gg-community-chat-panel .community-room{margin-top:0}
+#gg-community-chat-panel .community-gate{padding:14px}
+#gg-community-chat-panel .community-panes,#gg-community-chat-panel .community-rooms{display:flex;flex-wrap:wrap;gap:6px}
+#gg-community-chat-panel .community-panes button{font-size:12px;min-width:0;white-space:normal}
+#gg-community-chat-panel .community-primary{background:#2445d8;color:white;border-color:#2445d8}
+#gg-community-chat-panel .community-log{height:clamp(170px,30vh,340px)}
+#gg-community-chat-panel .dm-layout,#gg-community-chat-panel .meet-grid{grid-template-columns:minmax(0,1fr);min-height:0}
+#gg-community-chat-panel .dm-list{max-height:180px}
+#gg-community-chat-panel .dm-empty{padding:14px 0}
+#gg-community-chat-panel .community-msg,#gg-community-chat-panel .dm-thread{overflow-wrap:anywhere}
+#gg-community-chat-panel .community-form textarea{min-height:70px}
+#gg-community-chat-panel [hidden]{display:none!important}
+#community .gg-chat-jump{display:none}
+@media(max-width:980px){
+  #community.gg-persistent-community:not(.hidden){grid-template-columns:minmax(0,1fr)}
+  #community.gg-persistent-community > .cp{grid-column:1;grid-row:3}
+  #gg-community-chat-panel{grid-column:1;grid-row:2;position:relative;top:auto;max-height:none;overflow:visible;scroll-margin-top:70px}
+  #gg-community-chat-panel .gg-chat-panel-head{position:static}
+  #community .gg-chat-jump{display:flex;grid-row:1;position:sticky;top:0;z-index:4;justify-content:flex-end;pointer-events:none}
+  #community .gg-chat-jump button{pointer-events:auto;background:#2445d8;color:white;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;box-shadow:0 3px 12px #203c9a33}
+}
+`;
+  document.head.append(style);
+}
+
 render();
+mountPersistentChat();
 const nav = [...document.querySelectorAll(".sidebar .nav")].find((n) =>
   n.textContent.includes("Community"),
 );
 if (nav) nav.onclick = () => location.assign("/community");
 if (location.pathname.replace(/\/$/, "") === "/community") {
-  openCommunity();
+  openCommunity("dm");
   document.documentElement.lang = en ? "en" : "it";
 }
 window.openPublicCommunity = (text, link) => {
