@@ -12,7 +12,47 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"GG AI Studio","alternateName":"GG","url":"https://gg-ai-studio.netlify.app/","description":"Your AI assistant for writing, research, news, creative projects and everyday tasks."}
 </script>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="monochrome.css"><link rel="stylesheet" href="website.css"><link rel="stylesheet" href="research.css?v=20261117-conversation"><link rel="stylesheet" href="trial.css"><link rel="stylesheet" href="support.css"><link rel="stylesheet" href="entertainment.css?v=20261116-live"><link rel="stylesheet" href="fast.css"><link rel="stylesheet" href="news.css"><link rel="stylesheet" href="language.css"><link rel="stylesheet" href="auth.css"><link rel="stylesheet" href="office.css"><link rel="stylesheet" href="career.css"><link rel="stylesheet" href="vpn.css?v=20261116-vpn3"><link rel="stylesheet" href="chat-theme.css?v=20261116-prompt"><link rel="stylesheet" href="assistant-tools.css?v=20261119-research-readability"><link rel="stylesheet" href="chatgpt-features.css?v=20261116"><link rel="stylesheet" href="shop.css?v=20261118-fresh-prepare"><link rel="stylesheet" href="agents.css?v=20261116"><link rel="stylesheet" href="community.css?v=20261116-dm"><link rel="stylesheet" href="places.css?v=20261118-visible-pins"><link rel="stylesheet" href="search-images.css?v=20261119-inline-images"><link rel="stylesheet" href="media.css?v=20261116-create"><link rel="stylesheet" href="studio.css?v=20261117-cast"><link rel="stylesheet" href="ios-app.css?v=20261116-app"><link rel="stylesheet" href="text-zoom.css?v=20261116"><link rel="stylesheet" href="modern-chat.css?v=20261117"><link rel="stylesheet" href="studio-theme.css?v=20261117-welcome-logo"><link rel="stylesheet" href="openai-theme.css?v=20261117"><link rel="stylesheet" href="creator.css?v=20261118-sidebar"><link rel="stylesheet" href="/community-public.css"><link rel="stylesheet" href="/video-chat.css?v=20261118-providers"></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="monochrome.css"><link rel="stylesheet" href="website.css"><link rel="stylesheet" href="research.css?v=20261117-conversation"><link rel="stylesheet" href="trial.css"><link rel="stylesheet" href="support.css"><link rel="stylesheet" href="entertainment.css?v=20261116-live"><link rel="stylesheet" href="fast.css"><link rel="stylesheet" href="news.css"><link rel="stylesheet" href="language.css"><link rel="stylesheet" href="auth.css"><link rel="stylesheet" href="office.css"><link rel="stylesheet" href="career.css"><link rel="stylesheet" href="vpn.css?v=20261116-vpn3"><link rel="stylesheet" href="chat-theme.css?v=20261116-prompt"><link rel="stylesheet" href="assistant-tools.css?v=20261119-research-readability"><link rel="stylesheet" href="chatgpt-features.css?v=20261116"><link rel="stylesheet" href="shop.css?v=20261118-fresh-prepare"><link rel="stylesheet" href="agents.css?v=20261116"><link rel="stylesheet" href="community.css?v=20261116-dm"><link rel="stylesheet" href="places.css?v=20261118-visible-pins"><link rel="stylesheet" href="search-images.css?v=20261119-inline-images"><link rel="stylesheet" href="media.css?v=20261116-create"><link rel="stylesheet" href="studio.css?v=20261117-cast"><link rel="stylesheet" href="ios-app.css?v=20261116-app"><link rel="stylesheet" href="text-zoom.css?v=20261116"><link rel="stylesheet" href="modern-chat.css?v=20261117"><link rel="stylesheet" href="studio-theme.css?v=20261117-welcome-logo"><link rel="stylesheet" href="openai-theme.css?v=20261117"><link rel="stylesheet" href="creator.css?v=20261118-sidebar"><link rel="stylesheet" href="/community-public.css"><link rel="stylesheet" href="/video-chat.css?v=20261118-providers">
+<style id="gg-workspace-visual">
+:root {
+  --oa-bg: #101725;
+  --oa-side: #151f31;
+  --oa-surface: #202c41;
+  --oa-raised: #1b263a;
+  --oa-hover: #253751;
+  --oa-active: #2a4268;
+  --oa-ink: #f2f6ff;
+  --oa-soft: #bac8de;
+  --oa-faint: #a7b6ce;
+  --oa-line: #3a4b64;
+  --oa-line-strong: #6284bd;
+  --gg-accent: #9dc2ff;
+}
+.main > header { border-bottom: 1px solid var(--oa-line); }
+.sidebar { border-inline-end: 1px solid var(--oa-line); }
+.sidebar .nav.active { font-weight: 650; }
+#newchat, .header-right #topplans {
+  background: var(--gg-accent);
+  color: #142849;
+  border-color: transparent;
+  font-weight: 700;
+}
+#newchat:hover, .header-right #topplans:hover { background: #c2d9ff; color: #142849; }
+#chat .welcome h1 { font-weight: 730; letter-spacing: -.045em; }
+#chatform { border: 1px solid var(--oa-line); border-radius: 20px; }
+#chatform:focus-within { border: 1px solid var(--oa-line-strong); }
+#chatform button[type="submit"]:enabled { background: var(--gg-accent); color: #142849; }
+#chat :is(.suggestions, .research-shortcuts) button {
+  background: var(--oa-raised);
+  border-radius: 12px;
+}
+#chat :is(.suggestions, .research-shortcuts) button:hover { background: var(--oa-hover); }
+:is(.sidebar,.main) :is(a,button):focus-visible {
+  outline: 2px solid var(--gg-accent);
+  outline-offset: 3px;
+}
+</style>
+</head>
 <body data-design="neutral-chat">
 <aside class="sidebar" id="workspace-sidebar" aria-label="Workspace navigation"><div class="brand"><a class="logo" href="/" aria-label="GG home">GG<span>®</span></a><p class="logo-tagline">A NEW AI TOOL FOR CREATING THINGS</p></div><button class="newchat" id="newchat"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New conversation</span></button><div class="navlabel">WORKSPACE</div><nav><button class="nav active" data-view="chat"><span>◈</span> GG <small>↗</small></button><button class="nav" data-view="library"><span>▤</span> Content library <small id="count">0</small></button><button class="nav" data-view="plans"><span>✧</span> Plans & billing</button></nav><section class="creative-tools" aria-labelledby="creative-tools-label"><div class="navlabel" id="creative-tools-label">CREATIVE TOOLS</div><nav id="creative-tools-nav" aria-labelledby="creative-tools-label"></nav></section><div class="side-note"><span class="little-star">✳</span><h3>Big ideas.<br>Meet your next step.</h3><p>A little help for your everyday business.</p></div><div class="upgrade"><span class="tag">MADE FOR MORE</span><h3>Make room for great work.</h3><p>Find the right plan for your business.</p><button id="upgrade">Explore Premium ↗</button></div><div class="profile"><div class="avatar">Y</div><div>Your workspace<small>GG preview</small></div><span>⌄</span></div></aside>
 <div class="main"><section class="top-contacts" aria-labelledby="contacts-title"><h2 id="contacts-title">Contacts</h2><a href="mailto:ggaiassistant.business@gmail.com"><span>Email</span> ggaiassistant.business@gmail.com</a><p><span>Instagram</span> GG AI Software</p></section><header><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="workspace-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button><div class="breadcrumb">Workspace <span>/</span> <strong id="viewtitle">GG</strong></div><div class="header-right"><a class="domain" href="https://gg-ai-studio.netlify.app/">GG online</a><a class="domain gg-header-app" href="/app">iOS app</a><span class="demo"><i></i> Interactive demo</span><button id="topplans">Explore plans ↗</button></div></header>
